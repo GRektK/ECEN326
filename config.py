@@ -15,7 +15,7 @@ TEMPLATE_DIR.mkdir(exist_ok=True)
 SIMULATION_DIR.mkdir(exist_ok=True)
 
 # LTspice executable path
-LTSPICE_PATH = r"C:\Users\ascho\AppData\Local\Programs\ADI\LTspice\LTspice.exe"
+LTSPICE_PATH = r"C:\Program Files\ADI\LTspice\LTspice.exe"
 
 # LLM configuration
 LLM_MODEL = "ollama/qwen3-gpu"
