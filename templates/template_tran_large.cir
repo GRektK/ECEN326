@@ -1,0 +1,114 @@
+* Circuit Optimization - Large Signal Transient + Fourier
+* Multi-Agent Framework Template
+
+** Power Supplies **
+VCC1 VCC1 0 dc 5
+VCC2 VCC2 0 dc 5
+
+** Input Sources (FIXED) **
+V1 18 0 dc 2.2
+V2 Vin 0 dc 2.2 sin(2.2 0.5 10k)
+
+** Input Coupling (FIXED) **
+C3 17 Vin 100u
+
+** Feedback Network (NO Cfb for transient - closed loop) **
+R18 17 2 {Rfb}
+
+** Input Stage Resistors (Rs1 shared) **
+R1 21 VCC1 {Rs1}
+R2 13 VCC1 {Rs1}
+
+** Input Bias Resistors (Rin shared) **
+R12 18 0 {Rin}
+R13 2 0 {Rin}
+
+** Second Stage Source Resistors (Rs2 shared) **
+R16 6 3 {Rs2}
+R17 14 6 {Rs2}
+
+** Current Mirror Load **
+R10 12 VCC1 {Rload}
+
+** Compensation Network **
+C2 1 23 {Cc}
+R11 23 Vo {Rc}
+
+** Feedback Resistor **
+R14 2 Vo {Rf}
+
+** Tail Current Resistor **
+R9 15 1 {Rtail}
+
+** Output Bypass (FIXED) **
+C1 15 0 100u
+
+** Output Load (FIXED) **
+R15 Vo 0 8
+
+** Output Stage Branches (Rs3 shared, toggleable) **
+R3 4 VCC2 {Rs3}
+XQ3 Vo 1 4 BSS84AK
+
+*BRANCH1_START
+*R4 7 VCC2 {Rs3}
+*XQ4 Vo 1 7 BSS84AK
+*BRANCH1_END
+
+*BRANCH2_START
+*R5 8 VCC2 {Rs3}
+*XQ5 Vo 1 8 BSS84AK
+*BRANCH2_END
+
+*BRANCH3_START
+*R6 9 VCC2 {Rs3}
+*XQ6 Vo 1 9 BSS84AK
+*BRANCH3_END
+
+*BRANCH4_START
+*R7 10a VCC2 {Rs3}
+*XQ7 Vo 1 10a BSS84AK
+*BRANCH4_END
+
+*BRANCH5_START
+*R8 11 VCC2 {Rs3}
+*XQ8 Vo 1 11 BSS84AK
+*BRANCH5_END
+
+*BRANCH6_START
+*R19 19 VCC2 {Rs3}
+*XQ13 Vo 1 19 BSS84AK
+*BRANCH6_END
+
+*BRANCH7_START
+*R20 20 VCC2 {Rs3}
+*XQ14 Vo 1 20 BSS84AK
+*BRANCH7_END
+
+** Input Differential Pair **
+XQ1 1 5 21 BSS84AK
+XQ2 5 5 13 BSS84AK
+
+** Second Stage **
+XQ9 1 18 3 NX7002AK
+XQ10 5 2 14 NX7002AK
+
+** Current Mirror **
+XQ11 12 12 0 NX7002AK
+XQ12 6 12 0 NX7002AK
+
+** Transistor Models **
+.SUBCKT NX7002AK DRAIN GATE SOURCE
+M1 DRAIN GATE SOURCE SOURCE NMOS_NX7002AK W=1e-4 L=1e-4
+.MODEL NMOS_NX7002AK NMOS(Vto=1.69 Kp=0.239 Level=1)
+.ENDS
+
+.SUBCKT BSS84AK DRAIN GATE SOURCE
+M1 DRAIN GATE SOURCE SOURCE PMOS_BSS84AK W=1e-4 L=1e-4
+.MODEL PMOS_BSS84AK PMOS(Vto=-1.66 Kp=0.138 Level=1)
+.ENDS
+
+** Simulation Command **
+.tran 0 1m 0 10n
+.four 10k V(Vo)
+.end
